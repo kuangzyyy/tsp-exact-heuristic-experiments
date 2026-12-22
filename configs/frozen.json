@@ -1,0 +1,16 @@
+{
+  "p0": 0.5,
+  "cooling_ratio": 0.001,
+  "temperature_samples": 256,
+  "eval_budget": 100000,
+  "time_budgets_ms": [
+    10,
+    100,
+    1000
+  ],
+  "tuning_instances": [
+    "pr76",
+    "rat99",
+    "ch130"
+  ]
+}
