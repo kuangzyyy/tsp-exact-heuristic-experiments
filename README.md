@@ -1,6 +1,6 @@
 # 对称旅行商问题算法对比实验
 
-本仓库提供 Held–Karp、贪心 2-opt、模拟退火和两种误差下界的实现，以及课程报告使用的数据预处理、实验调度与统计脚本。
+本仓库提供 Held–Karp、贪心 2-opt、模拟退火和两种误差下界的实现，以及课程报告使用的数据预处理、实验调度、统计与绘图脚本。
 
 ## 数据
 
@@ -24,8 +24,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe experiments/run_experiments.py all
 .\.venv\Scripts\python.exe experiments/analyze_results.py
 .\.venv\Scripts\python.exe experiments/reliability.py --collect
+.\.venv\Scripts\python.exe experiments/plot_paper.py
 ```
 
 `all` 依次运行规模、固定评估次数、17 城市限时案例和数学下界实验。也可将 `all` 分别替换为 `scale`、`eval_budget`、`time_budget` 或 `bounds`，单独复跑对应实验。运行记录与统计结果会分别写入 `results/raw/` 和 `results/tables/`。
 
 上述命令使用 `configs/frozen.json` 中报告所用的参数。若要独立复做参数预实验，将环境变量 `TSP_OUTPUT_DIR` 指向新的输出目录，并运行 `.\.venv\Scripts\python.exe experiments/run_experiments.py tune`。搜索时间和内存占用会随机器而变化，评估次数、数据分组和随机种子由代码确定。
+
+## 论文插图
+
+`experiments/plot_paper.py` 读取 `results/tables/` 中的 `scale.csv`、`eval_budget.csv`、`time_budget.csv`、`reliability.csv` 和 `bounds.csv`。规模图还从 `results/raw/scale.jsonl` 读取内存预检结果。运行脚本后，六幅 `paper_*.pdf` 写入 `results/figures/`。在没有可用中文字体的环境中，先安装 Noto Sans CJK SC。复跑实验的用时、内存和限时成功次数可能随运行环境变化。
